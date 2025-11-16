@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>CyberHawks JWT CTF – Dance Participants</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+  <!-- Google font -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand">
+        <strong>CyberHawks JWT</strong> CTF
+        <span class="tag">Dance Auditions • practice • safe</span>
+      </div>
+
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a href="#about-ctf" class="nav-link">About CTF</a>
+        <a href="#rules" class="nav-link">Rules</a>
+        <a href="https://linktr.ee/CyberHawksClub_GNITHYD" target="_blank" rel="noopener" class="nav-link">CyberHawksClub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container main-layout">
+    <!-- LEFT: CTF description -->
+    <section class="intro">
+      <h1>JWT CTF – Dance Participant Portal</h1>
+      <p class="lead">
+        You’re a normal dance participant. The CEO panel is only for the club admin.
+        Or is it? Use your web hacking skills to bypass authentication using a vulnerable JWT implementation.
+      </p>
+
+      <div class="pill-row">
+        <span class="pill">JWT auth bypass</span>
+        <span class="pill">alg: none misconfig</span>
+        <span class="pill">Beginner – Intermediate</span>
+      </div>
+
+      <section id="about-ctf" class="info-block">
+        <h2>Scenario</h2>
+        <p>
+          The CyberHawks Dance Audition portal uses JWTs for authentication. Any new name + password will create a
+          participant account. The CEO (admin) panel is restricted to the club CEO only.
+        </p>
+        <p>
+          Your goal: get access to the CEO panel and reveal the flag using only:
+        </p>
+        <ul>
+          <li>Burp Suite / HTTP proxy</li>
+          <li>JWT tampering (header + payload)</li>
+          <li>Understanding of the <code>alg</code> parameter and signatures</li>
+        </ul>
+      </section>
+
+      <section id="rules" class="info-block">
+        <h2>Rules</h2>
+        <ol>
+          <li>Only test this lab on your local / hosted CTF instance.</li>
+          <li>Do not reuse any credentials from real accounts.</li>
+          <li>This is for learning and defensive research only.</li>
+          <li>You are responsible for staying within legal / allowed scope.</li>
+        </ol>
+      </section>
+    </section>
+
+    <!-- RIGHT: actual vulnerable app -->
+    <section class="app">
+      <!-- LOGIN -->
+      <section id="loginBox" class="card login-card">
+        <div class="brand-small">Dance Participant Portal</div>
+        <h1 class="small-title">Sign in / Sign up</h1>
+
+        <p class="muted">
+          Enter any name &amp; password. If the user doesn’t exist, it’s created as a normal participant.
+          CEO login is blocked – you’ll need to exploit JWT for that.
+        </p>
+
+        <div class="form">
+          <label for="username" class="lbl">Participant name</label>
+          <input id="username" placeholder="e.g. sri_ram" autocomplete="off" />
+          <label for="password" class="lbl">Password</label>
+          <input id="password" type="password" placeholder="Choose a password" autocomplete="off" />
+          <button id="loginBtn" class="btn primary">Login / Sign up</button>
+          <div id="loginMsg" class="muted status-msg"></div>
+        </div>
+      </section>
+
+      <!-- DASHBOARD -->
+      <section id="dashboard" class="card dashboard-card" style="display:none;">
+        <header class="dash-header">
+          <div class="welcome-wrap">
+            <div class="brand-small">Dance Participant Portal</div>
+            <div id="welcome" class="welcome"></div>
+          </div>
+          <div class="controls">
+            <button id="logout" class="btn ghost">Logout</button>
+          </div>
+        </header>
+
+        <div class="dash-body layout-split">
+          <!-- LEFT sidebar (buttons) -->
+          <nav class="sidebar">
+            <button id="aboutBtn" class="nav-btn">About you</button>
+            <button id="participantsBtn" class="nav-btn">Participants</button>
+            <button id="ceoBtn" class="nav-btn danger">CEO panel (admin)</button>
+          </nav>
+
+          <!-- RIGHT main content -->
+          <section class="content">
+            <div id="mainContent" class="content-inner">
+              <!-- Filled dynamically by JS -->
+            </div>
+          </section>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <small>Made for CyberHawks learning • Do not reuse in production</small>
+      <div class="footer-links">
+        <a href="https://linktr.ee/CyberHawksClub_GNITHYD" target="_blank" rel="noopener">CyberHawksClub</a>
+        <a href="https://www.linkedin.com/in/k-sai-nadh/" target="_blank" rel="noopener">MyLinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
